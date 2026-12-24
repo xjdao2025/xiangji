@@ -1,6 +1,6 @@
 # 《乡集》(xiangji) Agent 开发与设计规范 (AGENTS.md)
 
-本项目为 **《乡集》（`xiangji`）—— 全国乡建节点与商户资产热力活地图 & 乡建DAO去中心化互助社区经济应用**（原生 HTML/CSS/ES Modules + Vercel Node.js Serverless 架构，锁定测试环境 `https://xjdao.net`，默认公网域名 `https://xiangjizhi.vercel.app`，动态适配请求域名并支持 `PUBLIC_SITE_URL` 覆盖）。
+当前为乡集 v3，原生前端、Hono、Drizzle、PostgreSQL 和 OSS。公开站点 https://xiangji.xjdao.xyz，乡建 DAO OAuth 和发帖仍用 https://xjdao.xyz。部署见 [部署指南](deploy/README.md)。商户原表及密钥不得进入代码库或镜像。
 
 ---
 
@@ -18,5 +18,5 @@
    - **严禁**：默认紫蓝/霓虹渐变、标题上方眉标胶囊（eyebrow/kicker pill）、系统 Emoji 充当 UI 图标体系、无节制的嵌套圆角卡片堆砌、冗余状态词堆砌、生硬后台术语暴露给普通游客、以及无叙事目的的纯炫技装饰。
    - **坚守本项目视觉语境**：东方田野宣纸质感、`Noto Serif SC` 宋体刊头与统一 1.75px 线宽矢量纹章、克制的草木苔绿与茶珀配色（对比度满足 WCAG AA ≥ 4.5:1）、清晰的集市街巷展位秩序感与留白呼吸感。
 3. **角色与安全边界**：
-   - 逛集游客视图与摊主入驻管理功能严格分离；摊主个人 `xjdao.net` 收款密钥仅保存在服务端，绝不可通过任何接口暴露至前端响应。
+   - 逛集游客视图与摊主入驻管理功能严格分离；摊主个人 `xjdao.xyz` 收款密钥仅保存在服务端，绝不可通过任何接口暴露至前端响应。
    - 所有供线下手机扫描的二维码必须统一使用公网 HTTPS 域名，禁止输出 `localhost` 或 `127.0.0.1`。

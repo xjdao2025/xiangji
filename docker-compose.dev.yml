@@ -1,0 +1,22 @@
+# 仅用于本地开发与部署前全链路模拟（生产环境使用阿里云服务器内置 PostgreSQL）
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: xiangji-dev-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: xiangji
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在本机设置开发库密码}
+      POSTGRES_DB: xiangji
+    ports:
+      - "5432:5432"
+    volumes:
+      - xiangji_pg_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xiangji -d xiangji"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  xiangji_pg_dev:

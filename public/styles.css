@@ -411,7 +411,7 @@ body {
   border: 0;
 }
 
-/* 摊主照片上传控件 */
+/* 商户照片上传控件 */
 .photo-upload-row {
   display: flex;
   align-items: center;
@@ -778,7 +778,7 @@ body {
   font-size: 12px;
 }
 
-/* 原生 Popover 方框下拉菜单（悬浮 / 点击展开：摊主入驻、互助任务、收藏） */
+/* 原生 Popover 方框下拉菜单（悬浮 / 点击展开：商户入驻、互助展示、收藏） */
 [popover].square-menu-panel {
   width: 224px;
   padding: 4px 0;
@@ -1073,7 +1073,7 @@ button.soft-gold:hover {
   }
 }
 
-/* 地图摊位标记（常态紧凑清晰，适配大理坝子走廊；鼠标悬停/聚焦时平滑放大看清） */
+/* 地图商户标记（常态紧凑清晰；鼠标悬停/聚焦时平滑放大看清） */
 .stall-pin {
   pointer-events: auto;
   position: absolute;
@@ -1131,7 +1131,7 @@ button.soft-gold:hover {
   vertical-align: middle;
 }
 
-/* 摊主实拍照片缩略图（画框装裱质感） */
+/* 商户实拍照片缩略图（画框装裱质感） */
 .stall-marker-icon {
   display: contents;
 }
@@ -1150,7 +1150,7 @@ button.soft-gold:hover {
   display: block;
 }
 
-/* 余温只体现在火苗上：摊位本体不随热度虚化、变灰或缩放 */
+/* 热度只体现在火苗上：商户标记本体不随热度虚化、变灰或缩放 */
 
 .stall-pin.voice-active .stall-marker::after {
   content: "";
@@ -1366,7 +1366,7 @@ button.soft-gold:hover {
   white-space: nowrap;
 }
 
-/* 摊位详情直购商品与现场下单区 */
+/* 商户详情分区分隔 */
 .goods-section {
   margin-top: 14px;
   padding-top: 12px;
@@ -1977,6 +1977,11 @@ body.scan-onboard-mode #onboardDialog::backdrop {
   border-bottom: 1px solid var(--line);
 }
 
+.dialog-head > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .dialog-head h1 {
   font-family: var(--serif);
   font-size: 22px;
@@ -2117,7 +2122,7 @@ body.scan-onboard-mode #onboardDialog::backdrop {
   margin: 16px 0;
 }
 
-/* 摊位实拍与线上点赞后的线下语音播报回执 */
+/* 商户实拍展示图 */
 .stall-plate {
   position: relative;
   margin: 14px 0 4px;
@@ -2528,7 +2533,7 @@ code {
   text-underline-offset: 3px;
 }
 
-/* 摊主入驻动态多件在售风物行 */
+/* 商户动态在售风物行 */
 .onboard-goods-list {
   display: flex;
   flex-direction: column;
@@ -2643,6 +2648,8 @@ code {
 
 .poster-preview canvas {
   max-width: 100%;
+  max-height: min(58vh, 500px);
+  width: auto;
   height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
@@ -2801,5 +2808,199 @@ code {
   }
   .stall-sub-txt {
     display: none;
+  }
+}
+
+
+/* ====== V3 节点—商户线上展览、第三方店铺跳转与原生 Dialog 滚动隔离（Modern Web Guidance） ====== */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+#onboardForm :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b43c2c;
+  background-color: #fdf2f0;
+}
+
+#onboardForm :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) + .field-error-msg,
+#onboardForm .inline-input-row:has(:is(input):is(:user-invalid, .user-invalid-fallback)) + .field-error-msg,
+#onboardForm .default-address-choice:has(:is(input):is(:user-invalid, .user-invalid-fallback)) + .field-error-msg,
+#onboardForm .field-error-msg.is-visible {
+  display: block;
+}
+
+.consent-choice {
+  align-items: flex-start;
+}
+
+.consent-choice input {
+  margin-top: 2px;
+}
+
+.consent-choice span {
+  white-space: normal;
+  line-height: 1.48;
+}
+
+.map-node-pin.node-upcoming {
+  opacity: 0.88;
+  border-style: dashed;
+}
+
+.merchant-gallery.is-multi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.external-shops-section {
+  margin-top: 16px;
+}
+
+.shop-link-row {
+  gap: 12px;
+}
+
+.shop-platform-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shop-url-preview {
+  margin-top: 3px;
+  word-break: break-all;
+}
+
+.shop-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.button-link.gold {
+  background: var(--amber);
+  border-color: var(--amber-deep);
+  color: #fffdf8;
+}
+
+.button-link.gold:hover {
+  background: var(--amber-deep);
+}
+
+.shop-qr-preview-img {
+  display: block;
+  margin: 0 auto;
+  max-width: min(260px, 76vw);
+  max-height: 280px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  padding: 10px;
+}
+
+.photo-upload-btn.compact {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+.uploaded-photos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.uploaded-photo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.uploaded-photo-chip img {
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.onboard-shops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-draft-row {
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 254, 250, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-draft-top {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.shop-draft-bottom {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .shop-draft-top {
+    grid-template-columns: 1fr auto;
+  }
+  .shop-draft-top input[type="url"] {
+    grid-column: 1 / -1;
+  }
+  .shop-draft-bottom {
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
 }
