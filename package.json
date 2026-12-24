@@ -1,10 +1,30 @@
 {
   "name": "xiangji",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "乡集 - 全国乡建节点与在地商户热力活地图、稻米互助与线上线下双向互动",
+  "description": "乡集 - 全国乡建节点与在地商户线上展览与社区交流平台",
   "scripts": {
-    "dev": "node dev.mjs"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "import:merchants": "tsx src/scripts/import-merchants.ts",
+    "import:merchants:prod": "node dist/scripts/import-merchants.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.7.6",
+    "postgres": "^3.4.5",
+    "read-excel-file": "^9.3.25"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "drizzle-kit": "^0.30.6",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
   }
 }
